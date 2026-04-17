@@ -1,0 +1,38 @@
+info:
+  name: Login - Wrong Email
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "x@gmail.com",
+        "password": "{{customerPassword}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const json = JSON.parse(res.getBody());
+        bru.setEnvVar("token", json.token);
+    - type: tests
+      code: |-
+        test("unknown email should return 401", function() {
+          expect(res.getStatus()).to.equal(401);
+        });
+        const json = JSON.parse(res.getBody());
+        test("error message should be present", function() {
+          expect(json.message).to.not.equal(undefined);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

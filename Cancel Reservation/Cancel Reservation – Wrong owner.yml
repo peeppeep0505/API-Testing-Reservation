@@ -1,0 +1,31 @@
+info:
+  name: Cancel Reservation – Wrong owner
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/reservations/{{reservationId}}"
+  headers:
+    - name: Authorization
+      value: Bearer {{tokenB}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const json = JSON.parse(res.getBody());
+
+        test("cancelling other user's reservation should return 403 or 404", function() {
+          expect(res.getStatus()).to.be.oneOf([403, 404]);
+        });
+        test("error message should be present", function() {
+          expect(json.message).to.not.equal(undefined);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

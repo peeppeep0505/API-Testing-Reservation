@@ -1,0 +1,37 @@
+info:
+  name: " Create Reservation – Missing Date"
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/reservations"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "time": "18:00",
+        "guestCount": 4
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const json = JSON.parse(res.getBody());
+
+        test("missing date should return 400", function() {
+          expect(res.getStatus()).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

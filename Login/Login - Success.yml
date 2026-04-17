@@ -1,0 +1,48 @@
+info:
+  name: Login - Success
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{customerEmail}}",
+        "password": "{{customerPassword}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const json = JSON.parse(res.getBody());
+        bru.setEnvVar("token", json.token);
+    - type: tests
+      code: |-
+        const json = JSON.parse(res.getBody());
+
+        test("status should be 200", function() {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test("response should contain token", function() {
+          expect(json.token).to.not.equal(undefined);
+        });
+        test("response should contain role", function() {
+          expect(json.role).to.not.equal(undefined);
+        });
+        test("token should be a string", function() {
+          expect(json.token).to.be.a("string");
+        });
+        test("role should be Customer, Staff, or Admin", function() {
+          expect(json.role).to.be.oneOf(["Customer", "Staff", "Admin"]);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

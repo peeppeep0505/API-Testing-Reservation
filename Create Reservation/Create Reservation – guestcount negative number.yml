@@ -1,0 +1,38 @@
+info:
+  name: Create Reservation – guestcount negative number
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: "{{baseUrl}}/reservations"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "date": "2026-06-01",
+        "time": "18:00",
+        "guestCount": -1
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const json = JSON.parse(res.getBody());
+
+        test("guestcount is negative number should return 400", function() {
+          expect(res.getStatus()).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

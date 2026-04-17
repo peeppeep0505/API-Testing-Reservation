@@ -1,0 +1,38 @@
+info:
+  name: Create Reservation – Wrong Time format
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{baseUrl}}/reservations"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "date": "2026-06-01",
+        "time": "6.00",
+        "guestCount": 4
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const json = JSON.parse(res.getBody());
+
+        test("Wrong time format should return 400", function() {
+          expect(res.getStatus()).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

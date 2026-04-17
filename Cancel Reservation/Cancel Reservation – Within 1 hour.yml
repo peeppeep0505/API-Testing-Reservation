@@ -1,0 +1,32 @@
+info:
+  name: Cancel Reservation – Within 1 hour
+  type: http
+  seq: 2
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/reservations/{{reservationId}}"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("cancel reservation should return 200", function() {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        const json = JSON.parse(res.getBody());
+
+        test("response should contain cancel message", function() {
+          expect(json.message).to.equal("Reservation cancelled");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

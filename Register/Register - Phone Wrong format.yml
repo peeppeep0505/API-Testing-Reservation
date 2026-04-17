@@ -1,0 +1,32 @@
+info:
+  name: Register - Phone Wrong format
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/register"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "John",
+        "email": "phone@test.com",
+        "password": "Password123",
+        "phone": "08abc45678"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("invalid Phone have letter", function () {
+          expect(res.getStatus()).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

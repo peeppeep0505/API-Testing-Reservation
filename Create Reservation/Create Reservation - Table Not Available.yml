@@ -1,0 +1,23 @@
+info:
+  name: Create Reservation - Table Not Available
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/reservations"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("should return 409 when table is not available", function() {
+          expect(res.getStatus()).to.equal(409);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

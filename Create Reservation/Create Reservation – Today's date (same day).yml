@@ -1,0 +1,41 @@
+info:
+  name: Create Reservation – Today's date (same day)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/reservations"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "date": "{{today}}",
+        "time": "23:59",
+        "guestCount": 2
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const json = JSON.parse(res.getBody());
+
+        test("same-day reservation response should be 200 or 400", function() {
+          expect(res.getStatus()).to.be.oneOf([200, 201, 400]);
+        });
+        test("response message should be present", function() {
+          expect(json.message !== undefined || json.status !== undefined).to.equal(true);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

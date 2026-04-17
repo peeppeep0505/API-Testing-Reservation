@@ -1,0 +1,47 @@
+info:
+  name: Register - Completed
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/register"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "John Smith",
+        "email": "{{customerEmail}}",
+        "password": "{{customerPassword}}",
+        "phone": "0812345678"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const body = res.getBody();
+        const json = JSON.parse(body);
+
+        test("status should be 200 or 201", function() {
+          expect(res.getStatus()).to.be.oneOf([200, 201]);
+        });
+        test("response should contain userId", function() {
+          expect(json.userId).to.not.equal(undefined);
+        });
+        test("response should contain success message", function() {
+          expect(json.message).to.not.equal(undefined);
+        });
+        test("userId should be a number", function() {
+          expect(json.userId).to.be.a("number");
+        });
+        test("message should be Registration successful", function() {
+          expect(json.message).to.equal("Registration successful");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

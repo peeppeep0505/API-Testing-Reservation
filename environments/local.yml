@@ -1,0 +1,20 @@
+name: local
+variables:
+  - name: baseUrl
+    value: https://api.restaurant-reservation.com/v1
+  - name: customerEmail
+    value: john@email.com
+  - name: customerPassword
+    value: Password123
+  - name: token
+    value: ""
+  - name: reservationId
+    value: ""
+  - name: futureDate
+    value: 2026-05-20
+  - name: futureTime
+    value: 18:00
+  - name: pastDate
+    value: 2025-01-01
+  - name: pastTime
+    value: 10:00
